@@ -239,7 +239,9 @@ impl ProvisioningModule for Cpanel {
         token: &'a str,
     ) -> BoxFuture<'a, ProvisionResult<Option<String>>> {
         Box::pin(async move {
-            let _ = token;
+            if let Some(u) = pelty_provisioning::sso::template_url(server, svc, token) {
+                return Ok(Some(u));
+            }
             let d = whm(
                 server,
                 "create_user_session",
